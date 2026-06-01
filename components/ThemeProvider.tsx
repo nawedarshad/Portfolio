@@ -12,56 +12,35 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [mounted, setMounted] = useState(false);
 
-  // Apply theme on first mount
   useEffect(() => {
-    const savedTheme = (localStorage.getItem('theme') as Theme) || 'light';
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
-    
-    setTheme(initialTheme);
-    
-    // Apply to DOM immediately
-    const root = document.documentElement;
-    if (initialTheme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    
+    const saved = localStorage.getItem('theme') as Theme | null;
+    // Default to dark if nothing saved
+    const initial: Theme = saved ? saved : 'dark';
+    setTheme(initial);
+    applyTheme(initial);
     setMounted(true);
   }, []);
 
-  // Handle theme changes
-  useEffect(() => {
+  const applyTheme = (t: Theme) => {
     const root = document.documentElement;
-    if (theme === 'dark') {
+    if (t === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    
-    // Apply immediately for instant feedback
-    const root = document.documentElement;
-    if (newTheme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', newTheme);
   };
 
-  if (!mounted) {
-    return <>{children}</>;
-  }
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  };
+
+  if (!mounted) return <>{children}</>;
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
@@ -71,13 +50,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (context === undefined) {
-    // Return safe default instead of throwing - prevents hydration errors
-    return { 
-      theme: 'light' as Theme, 
-      toggleTheme: () => {} 
-    };
-  }
-  return context;
+  const ctx = useContext(ThemeContext);
+  if (!ctx) return { theme: 'dark' as Theme, toggleTheme: () => {} };
+  return ctx;
 };

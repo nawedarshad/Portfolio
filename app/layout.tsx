@@ -1,13 +1,33 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
-const inter = Inter({ subsets: ['latin'] });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: 'Nawed Arshad - Full Stack Developer',
-  description: 'Portfolio of Nawed Arshad, a freelance full stack developer specializing in modern web technologies.',
+  title: 'Nawed Arshad — Builder, Engineer & Entrepreneur',
+  description: 'Full Stack Developer & Entrepreneur building products that scale. Founder of Edulama. Available for startups, high-growth companies, and ambitious projects.',
+  keywords: ['Full Stack Developer', 'Entrepreneur', 'React', 'Next.js', 'Startup', 'Nawed Arshad'],
+  authors: [{ name: 'Nawed Arshad' }],
+  creator: 'Nawed Arshad',
+  openGraph: {
+    title: 'Nawed Arshad — Builder, Engineer & Entrepreneur',
+    description: 'Full Stack Developer & Entrepreneur building products that scale.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
@@ -22,9 +42,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const theme = localStorage.getItem('theme');
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const isDark = theme ? theme === 'dark' : prefersDark;
+                var saved = localStorage.getItem('theme');
+                var isDark = saved ? saved === 'dark' : true;
                 if (isDark) {
                   document.documentElement.classList.add('dark');
                 } else {
@@ -35,7 +54,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-[family-name:var(--font-space)] antialiased`} style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
         <ThemeProvider>
           {children}
         </ThemeProvider>

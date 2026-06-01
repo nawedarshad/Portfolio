@@ -1,118 +1,144 @@
 'use client';
 
-import { FiUser, FiCalendar, FiMapPin, FiMail, FiPhone } from 'react-icons/fi';
+import { FiUser, FiMapPin, FiMail, FiPhone, FiCode, FiCpu } from 'react-icons/fi';
 import { FaGraduationCap } from 'react-icons/fa';
 import Image from 'next/image';
 
 const About = () => {
   const aboutInfo = [
-    { icon: <FiUser />, label: 'Name', value: 'Mohammad Nawed Arshad' },
-    { icon: <FiCalendar />, label: 'Date of birth', value: 'February 10, 2002' },
-    { icon: <FiMapPin />, label: 'Address', value: 'Kolkata, West Bengal India' },
-    { icon: <FiMail />, label: 'Email', value: 'nawedarshad25@gmail.com' },
-    { icon: <FiPhone />, label: 'Phone', value: '+91-7903337982' },
-    { icon: <FaGraduationCap />, label: 'Education', value: 'B.Tech in Computer Science & AI' },
+    { icon: <FiUser />, label: 'Name', value: 'Mohammad Nawed Arshad', color: 'var(--cyan)' },
+    { icon: <FiMapPin />, label: 'Base', value: 'Kolkata, West Bengal, India', color: 'var(--violet-bright)' },
+    { icon: <FiMail />, label: 'Email', value: 'nawedarshad25@gmail.com', color: 'var(--neon-green)' },
+    { icon: <FiPhone />, label: 'Phone', value: '+91-7903337982', color: 'var(--gold)' },
+    { icon: <FaGraduationCap />, label: 'Degree', value: 'B.Tech CS & AI — Techno India', color: 'var(--cyan)' },
+    { icon: <FiCpu />, label: 'Open To', value: 'Collab · Advisory · Freelance', color: 'var(--neon-green)' },
   ];
 
+  const openTo = ['Collab', 'Advisory', 'Freelance', 'Startup Equity'];
+
   return (
-    <section id="about" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background Overlay */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 to-white dark:from-black dark:via-black/95 dark:to-black" />
+    <section id="about" className="relative py-24 sm:py-32 overflow-hidden" style={{ backgroundColor: 'var(--color-bg)' }}>
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, rgba(124,58,237,0.08) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#7C3AED] opacity-[0.04] rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-        
+
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="inline-flex items-center px-3 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-400 text-xs font-bold tracking-wider uppercase mb-6">
-            About Me
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
-            Professional Profile.
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-20">
+          <span className="badge-neon mb-6 inline-flex">Founder&apos;s Story</span>
+          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6" style={{ color: 'var(--color-text)' }}>
+            Engineer by Trade,{' '}
+            <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, var(--violet-bright), var(--cyan))' }}>
+              Builder by Nature.
+            </span>
           </h2>
-          <p className="text-xl text-gray-500 dark:text-gray-400 font-light leading-relaxed">
-            Passionate web developer with expertise in modern technologies, creating
-            dynamic and user-friendly web applications.
+          <p className="text-lg md:text-xl font-light leading-relaxed px-4 md:px-0" style={{ color: 'var(--color-text-muted)' }}>
+            I don&apos;t just write code — I build ventures. Currently architecting Edulama while shipping client products that scale.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
-          {/* Left Column: Image Card */}
-          <div className="lg:col-span-5 relative group">
-            <div className="relative w-full aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-gray-200 dark:border-white/10 shadow-xl bg-gray-100 dark:bg-gray-800 transition-all duration-500">
-              
-              {/* Main Profile Image */}
-              <Image 
+        <div className="grid lg:grid-cols-12 gap-10 md:gap-16 items-start">
+
+          {/* Left: Profile Image (Desktop Only) */}
+          <div className="hidden lg:block lg:col-span-5 relative group">
+            <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl"
+              style={{ border: '1px solid var(--color-border)', boxShadow: 'var(--glow-cyan)' }}>
+              <Image
                 src="/profile.png"
-                alt="Mohammad Nawed Arshad - Full Stack Developer"
+                alt="Nawed Arshad — Engineer & Entrepreneur"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 priority
               />
-              
               {/* Image Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent dark:from-black/40" />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--color-bg) 0%, transparent 50%)' }} />
 
-              {/* Floating Widget */}
-              <div className="absolute bottom-8 right-8 left-8 p-6 bg-white/80 dark:bg-black/60 backdrop-blur-xl border border-white dark:border-white/10 rounded-2xl shadow-lg">
+              {/* Current Venture Badge */}
+              <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl"
+                style={{ background: 'var(--color-bg-card)', border: '1px solid var(--color-border-card)', backdropFilter: 'blur(20px)' }}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">10+</div>
-                    <div className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mt-1">Projects</div>
+                    <div className="text-xs font-mono mb-1 uppercase tracking-widest" style={{ color: 'var(--color-text-faint)' }}>Current Venture</div>
+                    <div className="text-lg font-bold" style={{ color: 'var(--color-text)' }}>Edulama</div>
+                    <div className="text-xs font-mono mt-0.5" style={{ color: 'var(--neon-green)' }}>In Development</div>
                   </div>
-                  <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-lg">
-                     <span className="text-lg">⚡️</span>
+                  <div className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ background: 'var(--cyan-dim)', border: '1px solid var(--color-border)' }}>
+                    <FiCode className="w-5 h-5" style={{ color: 'var(--cyan)' }} />
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Neon ring decoration */}
+            <div className="absolute -inset-1 rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              style={{ background: 'linear-gradient(135deg, rgba(0,245,255,0.1), rgba(124,58,237,0.1))', filter: 'blur(1px)' }} />
           </div>
 
-          {/* Right Column: Bento Grid Info */}
-          <div className="lg:col-span-7 space-y-12">
-            
-            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed font-light">
-              I am a passionate web developer skilled in HTML, CSS, JavaScript, and modern frameworks. 
-              Currently pursuing my B.Tech in Computer Science & Artificial Intelligence.
+          {/* Right: Info */}
+          <div className="lg:col-span-7 space-y-8 md:space-y-10">
+
+            {/* Mobile-Only Compact Profile Row */}
+            <div className="lg:hidden flex items-center gap-5 px-4 mb-2">
+              <div className="w-24 h-24 rounded-2xl overflow-hidden relative shrink-0" style={{ border: '1px solid var(--color-border)', boxShadow: 'var(--glow-cyan)' }}>
+                <Image src="/profile.png" alt="Nawed Arshad" fill className="object-cover" priority />
+              </div>
+              <div className="flex flex-col justify-center">
+                <div className="text-[10px] font-mono mb-1 uppercase tracking-widest" style={{ color: 'var(--color-text-faint)' }}>Current Venture</div>
+                <div className="text-xl font-bold leading-tight" style={{ color: 'var(--color-text)' }}>Edulama</div>
+                <div className="text-[10px] font-mono mt-1 px-2 py-0.5 rounded-md inline-block w-fit" style={{ background: 'var(--cyan-dim)', color: 'var(--neon-green)', border: '1px solid var(--color-border-card)' }}>
+                  Building Now
+                </div>
+              </div>
+            </div>
+
+            {/* Mission Statement (Hidden on very small screens to save space) */}
+            <div className="hidden sm:block p-5 md:p-6 rounded-2xl font-[family-name:var(--font-mono)] text-sm mx-4 md:mx-0"
+              style={{ background: 'var(--terminal-bg)', border: '1px solid var(--terminal-border)', boxShadow: 'var(--terminal-shadow)' }}>
+              <div className="mb-3 text-xs uppercase tracking-widest" style={{ color: 'var(--color-text-faint)' }}>// mission.js</div>
+              <p style={{ color: 'var(--terminal-out)' }}><span style={{ color: 'var(--violet-bright)' }}>const</span> <span style={{ color: 'var(--cyan)' }}>mission</span> = <span style={{ color: 'var(--gold)' }}>&quot;Build products that&apos;</span></p>
+              <p style={{ color: 'var(--terminal-out)' }} className="pl-4"><span style={{ color: 'var(--gold)' }}>matter, scale fast, and</span></p>
+              <p style={{ color: 'var(--terminal-out)' }} className="pl-4"><span style={{ color: 'var(--gold)' }}>create real-world impact.&quot;</span><span style={{ color: 'var(--color-text)' }}>;</span></p>
+              <p className="mt-3" style={{ color: 'var(--color-text-muted)' }}><span style={{ color: 'var(--violet-bright)' }}>export default</span> <span style={{ color: 'var(--cyan)' }}>mission</span><span style={{ color: 'var(--color-text)' }}>;</span></p>
+            </div>
+
+            <p className="text-base sm:text-lg leading-relaxed px-4 md:px-0" style={{ color: 'var(--color-text-muted)' }}>
+              I&apos;m a B.Tech CS & AI student turned founder who started building for clients at 21.
+              With hands-on experience across React, Next.js, Node.js, and mobile (React Native + Expo),
+              I ship full products — not just components.
             </p>
 
-            {/* Grid Items */}
-            <div className="grid sm:grid-cols-2 gap-4">
+            {/* Info Grid */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 px-4 md:px-0">
               {aboutInfo.map((info, index) => (
-                <div 
+                <div
                   key={index}
-                  className="group flex items-start p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-transparent hover:border-gray-200 dark:hover:border-white/10 transition-all duration-300"
+                  className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all duration-300 hover:-translate-y-0.5"
+                  style={{ background: 'var(--color-bg-glass)', border: '1px solid var(--color-border)' }}
                 >
-                  <div className="flex-shrink-0 p-2.5 rounded-xl bg-white dark:bg-white/10 text-gray-900 dark:text-white shadow-sm ring-1 ring-gray-900/5 dark:ring-white/10">
+                  <div className="flex-shrink-0 opacity-90" style={{ color: info.color }}>
                     {info.icon}
                   </div>
-                  <div className="ml-4">
-                    <dt className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-                      {info.label}
-                    </dt>
-                    <dd className="mt-1 text-sm font-bold text-gray-900 dark:text-white tracking-wide">
-                      {info.value}
-                    </dd>
+                  <div>
+                    <dt className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest font-mono" style={{ color: 'var(--color-text-faint)' }}>{info.label}</dt>
+                    <dd className="mt-0.5 text-xs sm:text-sm font-semibold truncate" style={{ color: 'var(--color-text)' }} title={info.value}>{info.value}</dd>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Skills & Button */}
-            <div className="pt-6 border-t border-gray-100 dark:border-white/10">
-              <h4 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-6">
-                Core Expertise
-              </h4>
-              
-              <div className="flex flex-wrap gap-2 mb-10">
-                {['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'Tailwind', 'WordPress', 'UI/UX'].map((skill) => (
-                  <span 
-                    key={skill}
-                    className="px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-800 dark:text-gray-200 text-sm font-semibold"
-                  >
-                    {skill}
+            {/* Open To chips */}
+            <div className="pt-6 px-4 md:px-0" style={{ borderTop: '1px solid var(--color-border)' }}>
+              <h4 className="text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-5 font-mono" style={{ color: 'var(--color-text-faint)' }}>// open_to[]</h4>
+              <div className="flex flex-wrap gap-2">
+                {openTo.map((item) => (
+                  <span key={item}
+                    className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200"
+                    style={{ background: 'var(--cyan-dim)', border: '1px solid var(--color-border-card)', color: 'var(--cyan)', boxShadow: '0 0 10px var(--cyan-dim)' }}>
+                    {item}
                   </span>
                 ))}
               </div>

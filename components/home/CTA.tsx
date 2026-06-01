@@ -1,122 +1,114 @@
 'use client';
 
-import { FiMail, FiCalendar, FiArrowRight } from 'react-icons/fi';
+import { FiMail, FiArrowRight, FiZap } from 'react-icons/fi';
 
 const CTA = () => {
   return (
-    <section className="py-24 sm:py-32 bg-white dark:bg-black transition-colors duration-500">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        
-        {/* The Monolithic Card */}
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gray-900 dark:bg-[#121212] shadow-2xl shadow-blue-900/20 dark:shadow-none ring-1 ring-gray-200/10 dark:ring-white/10 isolate">
-          
-          {/* 1. Cinematic Background Effects */}
-          <div className="absolute inset-0 -z-10">
-            {/* Noise Texture for Premium Feel */}
-            <div className="absolute inset-0 opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
-            
-            {/* The "Aurora" Gradients */}
-            <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-[600px] h-[600px] bg-purple-500/30 rounded-full blur-[120px] opacity-40 mix-blend-screen" />
-            <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-[600px] h-[600px] bg-blue-500/30 rounded-full blur-[120px] opacity-40 mix-blend-screen" />
-          </div>
+    <section className="py-16 sm:py-32 relative overflow-hidden" style={{ backgroundColor: 'var(--color-bg-secondary)' }}>
+      {/* Background constellation */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-50 dark:opacity-100">
+        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle, var(--cyan) 1px, transparent 1px)', backgroundSize: '48px 48px', opacity: 0.1 }} />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] opacity-[0.08] rounded-full blur-[100px]" style={{ background: 'var(--violet-bright)' }} />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] opacity-[0.06] rounded-full blur-[100px]" style={{ background: 'var(--cyan)' }} />
+        {/* Horizontal light bar */}
+        <div className="absolute top-1/2 left-0 right-0 h-px opacity-20" style={{ background: 'linear-gradient(90deg, transparent, var(--cyan) 30%, var(--violet-bright) 70%, transparent)' }} />
+      </div>
 
-          <div className="relative z-10 py-24 px-6 sm:px-12 lg:px-20 text-center">
-            
-            {/* 2. Status Badge - Apple System Style */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-10 transition-transform hover:scale-105 cursor-default">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
-              </span>
-              <span className="text-xs font-bold text-white tracking-widest uppercase">
-                Available for Work
-              </span>
-            </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-            {/* 3. Main Heading - Hero Typography */}
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-[1.1]">
-              Let's Build Something{' '}
-              <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 animate-gradient bg-300%">
-                Amazing
-              </span>{' '}
-              Together.
-            </h2>
+        {/* Main CTA Card */}
+        <div className="relative overflow-hidden rounded-[2rem] p-1"
+          style={{ background: 'linear-gradient(135deg, var(--cyan-dim), var(--violet-dim, rgba(124,58,237,0.2)), var(--neon-green-dim, rgba(0,255,136,0.1)))' }}>
+          <div className="relative rounded-[1.8rem] px-5 sm:px-16 py-10 sm:py-20 text-center overflow-hidden"
+            style={{ background: 'var(--color-bg-card)' }}>
 
-            {/* Description */}
-            <p className="text-lg sm:text-xl text-gray-400 mb-12 max-w-2xl mx-auto font-light leading-relaxed antialiased">
-              I'm currently available for freelance projects and full-time opportunities. 
-              Let's discuss how we can create something exceptional.
-            </p>
+            {/* Inner glow orbs */}
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] opacity-[0.1] rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" style={{ background: 'var(--violet-bright)' }} />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] opacity-[0.08] rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2" style={{ background: 'var(--cyan)' }} />
 
-            {/* 4. Action Buttons - High Contrast & Tactile */}
-            <div className="flex flex-col sm:flex-row gap-5 justify-center items-center mb-20">
-              <a
-                href="mailto:nawedarshad25@gmail.com"
-                className="group relative inline-flex items-center justify-center px-8 py-4 bg-white text-black rounded-full text-lg font-bold tracking-wide hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 active:scale-95 shadow-lg shadow-white/10"
-              >
-                <FiMail className="mr-3 text-xl" />
-                Hire Me Now
-                <FiArrowRight className="ml-3 group-hover:translate-x-1 transition-transform duration-300" />
-              </a>
-              
-              <a
-                href="#contact"
-                className="group inline-flex items-center justify-center px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full text-lg font-bold tracking-wide hover:bg-white/10 transition-all duration-300 active:scale-95 backdrop-blur-sm"
-              >
-                <FiCalendar className="mr-3 text-xl" />
-                Schedule a Call
-              </a>
-            </div>
+            {/* Dot grid */}
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, var(--color-text) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
-            {/* 5. Stats Strip - Glassmorphism Divider */}
-            <div className="border-t border-white/10 pt-12 max-w-4xl mx-auto">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-                <div className="text-center px-4">
-                  <div className="text-4xl font-bold text-white mb-1 tracking-tight">2+</div>
-                  <div className="text-sm font-medium text-gray-500 uppercase tracking-wider">Years Experience</div>
-                </div>
-                <div className="text-center px-4">
-                  <div className="text-4xl font-bold text-white mb-1 tracking-tight">100%</div>
-                  <div className="text-sm font-medium text-gray-500 uppercase tracking-wider">Client Satisfaction</div>
-                </div>
-                <div className="text-center px-4">
-                  <div className="text-4xl font-bold text-white mb-1 tracking-tight">24/7</div>
-                  <div className="text-sm font-medium text-gray-500 uppercase tracking-wider">Support</div>
-                </div>
+            <div className="relative z-10">
+              {/* Status */}
+              <div className="inline-flex items-center gap-2.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-6 sm:mb-10"
+                style={{ background: 'var(--neon-green-dim, rgba(0,255,136,0.08))', border: '1px solid rgba(0,255,136,0.25)' }}>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: 'var(--neon-green)' }}></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2" style={{ background: 'var(--neon-green)' }}></span>
+                </span>
+                <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase font-mono" style={{ color: 'var(--neon-green)' }}>
+                  Available for New Ventures
+                </span>
               </div>
-            </div>
 
-            {/* 6. Social Proof - Subtle & Trusted */}
-            <div className="mt-16">
-              <p className="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-6 opacity-60">Trusted by companies worldwide</p>
-              <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-40 hover:opacity-100 transition-opacity duration-500 grayscale">
-                {['Edulama', 'ERP', 'Anshaana', 'Tech Corp', 'Kuber Technologies'].map((company) => (
-                  <div key={company} className="text-white text-lg font-bold font-serif tracking-tight">
-                    {company}
+              {/* Headline */}
+              <h2 className="text-3xl sm:text-6xl lg:text-7xl font-bold mb-4 sm:mb-8 tracking-tight leading-[1.1]" style={{ color: 'var(--color-text)' }}>
+                Let&apos;s Build an{' '}
+                <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, var(--cyan), var(--violet-bright), var(--neon-green))', backgroundSize: '200% auto' }}>
+                  Empire
+                </span>{' '}
+                Together.
+              </h2>
+
+              <p className="text-sm sm:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto font-light leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
+                From MVP to scale — I partner with founders and companies who want to move fast and build something that lasts.
+                <span className="hidden sm:inline"> Freelance projects, startup equity, or advisory roles.</span>
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center items-center sm:mb-20">
+                <a href="mailto:nawedarshad25@gmail.com"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm sm:text-lg tracking-wide transition-all duration-300 hover:-translate-y-1 active:scale-95"
+                  style={{ background: 'linear-gradient(135deg, var(--cyan), #0080FF)', color: '#FFFFFF', boxShadow: 'var(--glow-cyan)' }}>
+                  <FiMail className="mr-3" />
+                  Start a Venture Together
+                  <FiArrowRight className="ml-3 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a href="#contact"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm sm:text-lg tracking-wide transition-all duration-300 hover:-translate-y-1 active:scale-95"
+                  style={{ background: 'var(--color-bg-glass)', border: '1px solid var(--color-border)', color: 'var(--color-text)' }}>
+                  <FiZap className="mr-3" style={{ color: 'var(--cyan)' }} />
+                  Schedule a Strategy Call
+                </a>
+              </div>
+
+              {/* Desktop-only Add-ons (Stats & Trusted By) */}
+              <div className="hidden sm:block">
+                {/* Stats Strip */}
+                <div className="border-t pt-10 sm:pt-12 max-w-4xl mx-auto mt-20" style={{ borderColor: 'var(--color-border)' }}>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x" style={{ borderColor: 'var(--color-border)' }}>
+                    {[
+                      { value: '2+', label: 'Years Building', color: 'var(--cyan)' },
+                      { value: '10+', label: 'Products Shipped', color: 'var(--violet-bright)' },
+                      { value: '100%', label: 'Client Satisfaction', color: 'var(--neon-green)' },
+                    ].map((stat) => (
+                      <div key={stat.label} className="text-center px-4 py-2">
+                        <div className="text-3xl sm:text-4xl font-bold mb-2" style={{ color: stat.color, textShadow: `0 0 20px ${stat.color}50` }}>
+                          {stat.value}
+                        </div>
+                        <div className="text-[10px] sm:text-sm font-medium uppercase tracking-widest font-mono" style={{ color: 'var(--color-text-faint)' }}>{stat.label}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                {/* Trusted by */}
+                <div className="mt-12 sm:mt-16">
+                  <p className="text-[10px] sm:text-xs font-mono uppercase tracking-widest mb-4 sm:mb-6" style={{ color: 'var(--color-text-faint)' }}>// built_for[]</p>
+                  <div className="flex flex-wrap justify-center gap-4 sm:gap-6 md:gap-12">
+                    {['Edulama', 'Kuber Technologies', 'Anshaana', 'Safe Plus Academy', 'Eduvoy'].map((company) => (
+                      <div key={company} className="text-xs sm:text-base font-bold font-mono tracking-tight transition-colors duration-200" style={{ color: 'var(--color-text-faint)' }}>
+                        {company}
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
-
-      {/* Animation Styles */}
-      <style jsx global>{`
-        .bg-300% {
-          background-size: 300% auto;
-        }
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          animation: gradient 4s ease infinite;
-        }
-      `}</style>
     </section>
   );
 };
